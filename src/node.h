@@ -15,7 +15,7 @@ class Node{
             right=NULL;
         }
 
-        T getData(){
+        T& getData(){
             return data;
         }
 
