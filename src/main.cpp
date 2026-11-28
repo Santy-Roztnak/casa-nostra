@@ -49,10 +49,10 @@ int main() {
 	} else {
 		cout << "No se encontro CSV. Cargando respaldo inicial..." << endl;
 		familia.InsertarMiembros(miembros(1, "Vito", "Corleone", 'H', 68, -1, false, false, true, true));
-		familia.InsertarMiembros(miembros(1, "Santino", "Corleone", 'H', 40, 1, false, false, false, false));
-		familia.InsertarMiembros(miembros(1, "Michael", "Corleone", 'H', 38, 1, false, false, false, false));
-		familia.InsertarMiembros(miembros(1, "Fredo", "Corleone", 'H', 42, 2, false, false, false, false));
-		familia.InsertarMiembros(miembros(1, "Vincent", "Mancini", 'H', 25, 3, false, false, false, false));
+		familia.InsertarMiembros(miembros(2, "Santino", "Corleone", 'H', 40, 1, false, false, false, false));
+		familia.InsertarMiembros(miembros(3, "Michael", "Corleone", 'H', 38, 1, false, false, false, false));
+		familia.InsertarMiembros(miembros(4, "Fredo", "Corleone", 'H', 42, 2, false, false, false, false));
+		familia.InsertarMiembros(miembros(5, "Vincent", "Mancini", 'H', 25, 3, false, false, false, false));
 	}
 	
     familia.mostrarLineaSucesion();
