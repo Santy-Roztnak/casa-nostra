@@ -87,10 +87,11 @@ void arbolFamilia::modificaDato(int id){
     cout<<"6. Estado de vida" <<endl;
     cout<<"7. Fue jefe" <<endl;
     cout<<"8. Es jefe" <<endl;
+    cout<<"9. Salir" <<endl;
     cin >>opcion;
 
     miembros& data = actual->getData();
-    swicht(opcion){
+    switch(opcion){ 
         case 1:{
             string nombre;
             cout<< "escriba su nombre " ; cin>>nombre;
@@ -183,8 +184,13 @@ void arbolFamilia::modificaDato(int id){
             break;
             
         }
+        case 9: {
+            cout << "Regresando al Menu..." << endl;
+            return;
+            
+        }
         default:
-            cout<<"opcion incorrecta. " endl;
+            cout<<"opcion incorrecta. " << endl;
             return;
 
     }
