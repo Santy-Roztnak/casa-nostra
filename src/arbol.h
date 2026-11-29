@@ -6,14 +6,17 @@
 
 class arbolFamilia{
     private:
-        Node<miembros>* raiz;
+        Node<miembros>* root;
+        Node<miembros>* buscarMiembro(Node<miembros>* actual, int id);
+        void mostrarLineaSucesion(Node<miembros>* actual,int nivel,int espacio);
+        void mostrarFamilia(Node<miembros>* actual,int nivel,int espacio); 
 
     public:
         arbolFamilia();
 
         void InsertarMiembros(miembros data);
     
-        Node<miembros>* BuscarMiembro(int id);
+        Node<miembros>* buscarMiembro(int id);
 
         void modificaDato(int id); //nombre , apellido , genero y edad
 

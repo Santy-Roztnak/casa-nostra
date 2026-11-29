@@ -9,61 +9,62 @@ arbolFamilia::arbolFamilia(){
 void arbolFamilia::InsertarMiembros(miembros data){
     //validar datos
     if(data.getId()<=0 || data.getEdad()<0 || (data.getGenero() != 'H' && data.getGenero()!= 'M')){
-        cout <<"Datos no validos. " <<endl
+        cout <<"Datos no validos. " <<endl;
         return;
     }
 
-    if(buscarMiembro(data.getId() !=NULL)){
+    if(buscarMiembro(data.getId()) !=NULL){
         cout<<"ya existe un miembro con este ID." <<endl;
         return;
     }
 
-    Node<miembros>* nuevo =new Node<miembros>(data);
+    Node<miembros>* nuevo = new Node<miembros>(data);
 
     if(root == NULL){
         root = nuevo;
         cout<<"raiz insertada";
-        return
+        return;
     }
 
-    Node<miembros> actual buscarMiembro(data.getIdBoss());
-    if(actua==NULL){
-        cout<<"no se encontro al jefe. " <<end;
+    Node<miembros>* actual = buscarMiembro(data.getIdBoss());
+    if(actual==NULL){
+        cout<<"no se encontro al jefe. " <<endl;
         delete nuevo;
         return;
     }
 
     if(actual->getLeft()==NULL){
-        actual->getLeft(nuevo);
+        actual->setLeft(nuevo);
     }
     else if(actual->getRight()==NULL){
-        actual->getRight(nuevo);
+        actual->setRight(nuevo);
         
     }
     else{
-        cout<<"el jeffe ya tiene sucesor."<<endl
+        cout<<"el jefe ya tiene sucesor."<<endl;
         delete nuevo;
+        return;
     }
 
     cout<<"Miembro insertado: " <<data.getName() <<endl;
-    return;
+    
 
 }
 
 Node<miembros>* arbolFamilia::buscarMiembro(int id){
-    return buscaMiembro(root,id)
+    return buscarMiembro(root,id);
 } 
 
-Node<miembros>* arbolFamilia::buscarMiembro(Node<mimebros>* actual, int id){
+Node<miembros>* arbolFamilia::buscarMiembro(Node<miembros>* actual, int id){
     if(actual==NULL){
         return NULL;
     }
-    if(actual->getData().getId()==id){
+    if(actual->getData().getId() == id){
         return actual;
     }
 
-    Node<miembros> encontrado buscarMiembro(actual->getLeft(),id);
-    if(encontrado !=NULL){
+    Node<miembros>* encontrado = buscarMiembro(actual->getLeft(),id);
+    if(encontrado != NULL){
         return encontrado;
     }
 
@@ -71,13 +72,14 @@ Node<miembros>* arbolFamilia::buscarMiembro(Node<mimebros>* actual, int id){
 }
 
 void arbolFamilia::modificaDato(int id){
-    node<miembros>* actual = buscarMiembro(id);
+    Node<miembros>* actual = buscarMiembro(id);
     if(actual==NULL){
         cout<<"no se encontro al miembro" <<endl;
         return;
     }
 
     int opcion;
+
     cout<<"MODIFICAR DATOS DEL MIEMBRO " <<endl;
     cout<<"1. Nombre " <<endl;
     cout<<"2. apellido " <<endl;
@@ -91,7 +93,11 @@ void arbolFamilia::modificaDato(int id){
     cin >>opcion;
 
     miembros& data = actual->getData();
+<<<<<<< HEAD
+    switch(opcion){
+=======
     switch(opcion){ 
+>>>>>>> 3e7f8e92b68c76d2c0b64e1a452ba855229a1f2d
         case 1:{
             string nombre;
             cout<< "escriba su nombre " ; cin>>nombre;
@@ -109,6 +115,10 @@ void arbolFamilia::modificaDato(int id){
         case 3:{
             int edad;
             cout<<"digite edad" ; cin>>edad;
+            if(edad<0){
+                cout<<"edad invalida. " <<endl;
+                return;
+            }
             data.setEdad(edad);
             break;
             
@@ -140,7 +150,7 @@ void arbolFamilia::modificaDato(int id){
         }
 
         case 6:{
-             int estado;
+            int estado;
             cout<<"estado de vida: " <<endl;
             cout<<"1.vivo" <<endl;
             cout<<"0.muerto" <<endl;
@@ -190,7 +200,7 @@ void arbolFamilia::modificaDato(int id){
             
         }
         default:
-            cout<<"opcion incorrecta. " << endl;
+            cout<<"opcion incorrecta. " <<endl;
             return;
 
     }
@@ -210,7 +220,7 @@ void arbolFamilia::Estatus(int id){
 
     cout<<"  ESTADO DEL MIEMBRO "  <<endl;
     cout<< "ID" <<data.getId() <<endl;
-    cout<< "Nombre" << data.getName() << " " <<data.getLastName() endl;
+    cout<< "Nombre" << data.getName() << " " <<data.getLastName() <<endl;
     cout<< "Edad" << data.getEdad() <<endl; 
     
     //estado de vida 
@@ -222,7 +232,7 @@ void arbolFamilia::Estatus(int id){
     }
 
     //estado de carcel
-    if(data.getInjail()){
+    if(data.getInJail()){
         cout<<"Carcel: Encarcelado" <<endl; 
     }
     else{
@@ -248,7 +258,7 @@ void arbolFamilia::Estatus(int id){
 //solo vivos 
 void arbolFamilia::mostrarLineaSucesion(){
     cout << "LINEA DE SUCESION " << endl;
-    mostrarLineaSucesion(raiz, 0, 8);
+    mostrarLineaSucesion(root, 0, 8);
 }
 
 void arbolFamilia::mostrarLineaSucesion(Node<miembros>* actual, int nivel, int espacio){
@@ -277,7 +287,7 @@ void arbolFamilia::mostrarLineaSucesion(Node<miembros>* actual, int nivel, int e
 }
 
 void arbolFamilia::mostrarFamilia(){
-    mostrarFamilia(raiz, 0, 8);
+    mostrarFamilia(root, 0, 8);
 }
     void arbolFamilia::mostrarFamilia(Node<miembros>* actual, int nivel, int espacio){
 
