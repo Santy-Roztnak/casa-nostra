@@ -5,6 +5,7 @@
 #include <node.h>
 #include "arbol.h"
 #include "integrantes.h"
+#include "sucecion_jefe.h"
 
 using namespace std;
 
