@@ -9,6 +9,7 @@ using namespace std;
 
 int main() {
     arbolFamilia familia;
+	Sucesion sucesion(familia);
     ifstream archivo("bin/datos.csv");
     if (!archivo.is_open()) {
     	archivo.clear();
@@ -64,21 +65,30 @@ int main() {
         cout << "1. Mostrar linea de sucesion (vivos, padre e hijos)" << endl;
         cout << "2. Modificar datos de un miembro" << endl;
         cout << "3. Verificar y asignar sucesion del jefe" << endl;
-        cout << "4. Salir" << endl;
+		cout << "4. Mostrar estatus de un miembro" <<endl;
+        cout << "5. Salir" << endl;
         cout << "Elige una opcion: ";
         cin >> opcion;
 
         if (opcion == 1) {
             familia.mostrarLineaSucesion();
+		
         } else if (opcion == 2) {
             int id;
             cout << "Ingresa el ID del miembro a editar: ";
             cin >> id;
             familia.modificaDato(id);
-            familia.actualizarSucesionJefe();
+            sucesion.actualizarSucesionJefe();
         } else if (opcion == 3) {
-            familia.actualizarSucesionJefe();
-        } else if (opcion == 4) {
+            sucesion.actualizarSucesionJefe();
+		
+        } else if (opcion == 4){
+			int id;
+			cout<< "Ingrese el ID del miembro: ";
+			cin >> id;
+			familia.Estatus(id);
+
+		}else if (opcion == 5) {
             cout << "Cerrando sistema..." << endl;
             break;
         } else {

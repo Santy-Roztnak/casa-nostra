@@ -6,6 +6,10 @@ arbolFamilia::arbolFamilia(){
     root = NULL;
 }
 
+Node<miembros>* arbolFamilia::getRoot(){
+    return root;
+}
+
 void arbolFamilia::InsertarMiembros(miembros data){
     //validar datos
     if(data.getId()<=0 || data.getEdad()<0 || (data.getGenero() != 'H' && data.getGenero()!= 'M')){
@@ -87,17 +91,13 @@ void arbolFamilia::modificaDato(int id){
     cout<<"4. genero" <<endl;
     cout<<"5. Estado de carcel" <<endl;
     cout<<"6. Estado de vida" <<endl;
-    cout<<"7. Fue jefe" <<endl;
-    cout<<"8. Es jefe" <<endl;
-    cout<<"9. Salir" <<endl;
+    cout<<"7. Salir" <<endl;
     cin >>opcion;
 
     miembros& data = actual->getData();
-<<<<<<< HEAD
-    switch(opcion){
-=======
+    
     switch(opcion){ 
->>>>>>> 3e7f8e92b68c76d2c0b64e1a452ba855229a1f2d
+
         case 1:{
             string nombre;
             cout<< "escriba su nombre " ; cin>>nombre;
@@ -164,37 +164,8 @@ void arbolFamilia::modificaDato(int id){
             break;
             
         }
-        case 7:{
-            int estado;
-            cout<<"El miembro fue jefe: " <<endl;
-            cout<<"1.Si" <<endl;
-            cout<<"0.No" <<endl;
-            cin>>estado;
-
-            if(estado !=0 && estado !=1){
-                cout<<"opcion invalida " <<endl;
-                return;
-            }
-            data.setWasBoss(estado==1);
-            break;
-            
-        }
-        case 8:{
-            int estado;
-            cout<<"Es jefe actualmente: " <<endl;
-            cout<<"1.Si" <<endl;
-            cout<<"0.No" <<endl;
-            cin>>estado;
-
-            if(estado !=0 && estado !=1){
-                cout<<"opcion invalida " <<endl;
-                return;
-            }
-            data.setIsBoss(estado==1);
-            break;
-            
-        }
-        case 9: {
+        
+        case 7: {
             cout << "Regresando al Menu..." << endl;
             return;
             

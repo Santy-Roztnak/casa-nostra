@@ -14,6 +14,8 @@ class arbolFamilia{
     public:
         arbolFamilia();
 
+        Node<miembros>* getRoot();
+
         void InsertarMiembros(miembros data);
     
         Node<miembros>* buscarMiembro(int id);
