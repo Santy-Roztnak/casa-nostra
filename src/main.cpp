@@ -2,10 +2,8 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <node.h>
 #include "arbol.h"
-#include "integrantes.h"
-#include "sucecion_jefe.h"
+#include "sucesion_jefe.h"
 
 using namespace std;
 
@@ -14,7 +12,7 @@ int main() {
     ifstream archivo("bin/datos.csv");
     if (!archivo.is_open()) {
     	archivo.clear();
-    	archivo.is_open("datos.csv");
+    	archivo.open("datos.csv");
 	}
 	
 	if (archivo.is_open()) {
