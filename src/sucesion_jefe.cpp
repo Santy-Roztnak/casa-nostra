@@ -36,11 +36,12 @@ Node<miembros>* Sucesion::buscarEnFamilia(Node<miembros>* actual){
 
 
 Node<miembros>* Sucesion::buscarOtrosSucesores(Node<miembros>* jefe){
-    if(jefe == NULL) return NULL;
+    if(jefe == NULL) 
+        return NULL;
 
     Node<miembros>* jefeAnterior = familia->buscarMiembro(jefe->getData().getIdBoss());
 
-    if(jefeAnterior == NULL) 
+    if(jefeAnterior == NULL)
         return NULL;
 
     Node<miembros>* otroSucesor = NULL;
@@ -51,67 +52,97 @@ Node<miembros>* Sucesion::buscarOtrosSucesores(Node<miembros>* jefe){
     else if(jefeAnterior->getRight() == jefe)
         otroSucesor = jefeAnterior->getLeft();
 
-
+    
     if(otroSucesor != NULL){
 
-        if(otroSucesor->getLeft() == NULL && otroSucesor->getRight() == NULL){
+        if(!otroSucesor->getData().getIsDead() && !otroSucesor->getData().getInJail())
+            return otroSucesor;
 
-            if(!otroSucesor->getData().getIsDead() &&  !otroSucesor->getData().getInJail())
-                return otroSucesor;
+        Node<miembros>* encontrado = buscarEnFamilia(otroSucesor);
 
-        } 
-        else {
-
-            Node<miembros>* encontrado =  buscarEnFamilia(otroSucesor);
-
-            if(encontrado != NULL) 
-                return encontrado;
-        }
+        if(encontrado != NULL)
+            return encontrado;
     }
 
-    // Regla 5
-    if((jefeAnterior->getData().getIsBoss() || jefeAnterior->getData().getWasBoss()) &&
-        jefeAnterior->getLeft() != NULL &&  jefeAnterior->getRight() != NULL &&
-        !jefeAnterior->getLeft()->getData().getInJail() && !jefeAnterior->getRight()->getData().getInJail()){
+    if((jefeAnterior->getData().getIsBoss() ||  jefeAnterior->getData().getWasBoss()) &&
+        jefeAnterior->getLeft() != NULL && jefeAnterior->getRight() != NULL &&
+        !jefeAnterior->getLeft()->getData().getInJail() &&  !jefeAnterior->getRight()->getData().getInJail()){
 
         Node<miembros>* encontrado = buscarSucesor(jefeAnterior->getLeft());
 
-        if(encontrado != NULL) 
+        if(encontrado != NULL)
             return encontrado;
 
         encontrado = buscarSucesor(jefeAnterior->getRight());
 
-        if(encontrado != NULL) 
+        if(encontrado != NULL)
             return encontrado;
     }
 
+    
     return buscarOtrosSucesores(jefeAnterior);
 }
 
-// Busca sucesores a través de miembros encarcelados
+
 Node<miembros>* Sucesion::buscarEncarcelados(Node<miembros>* actual){
-    if(actual == NULL) return NULL;
 
-    if(!actual->getData().getIsDead() && actual->getData().getInJail()){
+    if(actual == NULL)
+        return NULL;
 
-        Node<miembros>* encontrado = buscarEnFamilia(actual);
+    int nivel = 1;
+    bool existeNivel = true;
 
-        if(encontrado != NULL) 
+    while(existeNivel){
+
+        existeNivel = false;
+
+        Node<miembros>* encontrado = EncarceladosNivel(
+            actual, nivel, 0, existeNivel
+        );
+
+        if(encontrado != NULL)
             return encontrado;
 
-        encontrado = buscarOtrosSucesores(actual);
-
-        if(encontrado != NULL) 
-            return encontrado;
+        nivel++;
     }
 
-    Node<miembros>* encontrado = buscarEncarcelados(actual->getLeft());
+    return NULL;
+}
 
-    if(encontrado != NULL) 
+Node<miembros>* Sucesion::EncarceladosNivel(Node<miembros>* actual, int nivel, int nivelActual, bool& existeNivel){
+    if(actual == NULL)
+        return NULL;
+
+    if(nivelActual == nivel){
+
+        existeNivel = true;
+
+        if(!actual->getData().getIsDead() && actual->getData().getInJail()){
+
+            Node<miembros>* encontrado = buscarEnFamilia(actual);
+
+            if(encontrado != NULL)
+                return encontrado;
+
+            return buscarOtrosSucesores(actual);
+        }
+
+        return NULL;
+    }
+
+    Node<miembros>* encontrado = EncarceladosNivel(
+        actual->getLeft(), nivel, nivelActual + 1, existeNivel
+    );
+
+    if(encontrado != NULL)
         return encontrado;
 
-    return buscarEncarcelados(actual->getRight());
+    return EncarceladosNivel(actual->getRight(), nivel, nivelActual + 1, existeNivel);
 }
+
+
+
+
 
 // Busca al jefe actual dentro del árbol
 Node<miembros>* Sucesion::buscarJefe(Node<miembros>* actual){

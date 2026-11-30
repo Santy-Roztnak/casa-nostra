@@ -14,8 +14,15 @@ class Sucesion{
     Node<miembros>* buscarEnFamilia(Node<miembros>* actual);
                 //sucesores en otros grupos 
     Node<miembros>* buscarOtrosSucesores(Node<miembros>* jefe);
+
+
                 //sucesores que estan en carcel para buscar uno libre 
     Node<miembros>* buscarEncarcelados(Node<miembros>* actual);
+
+   Node<miembros>* EncarceladosNivel(
+    Node<miembros>* actual, int nivel, int nivelActual, bool& existeNivel
+);
+
 
     Node<miembros>* buscarJefe(Node<miembros>* actual);
 
