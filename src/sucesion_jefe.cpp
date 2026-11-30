@@ -187,6 +187,7 @@ void Sucesion::asignarNuevoJefe(Node<miembros>* nuevoJefe){
 // Actualizar sucesión de jefe actual
 void Sucesion::actualizarSucesionJefe(){
 
+    
     Node<miembros>* jefeActual = buscarJefe(familia->getRoot());
 
     if(jefeActual == NULL){
@@ -202,9 +203,6 @@ void Sucesion::actualizarSucesionJefe(){
 
         if(nuevoJefe == NULL)
             nuevoJefe = buscarOtrosSucesores(jefeActual);
-
-        if(nuevoJefe == NULL)
-            nuevoJefe = buscarEncarcelados(familia->getRoot());
     }
     else if(jefeActual->getData().getEdad() > 70 ||
             jefeActual->getData().getInJail()){
@@ -214,6 +212,14 @@ void Sucesion::actualizarSucesionJefe(){
     else{
         cout << "El jefe actual no necesita ser reemplazado." << endl;
         return;
+    }
+
+    // Regla 6: buscar otros sucesores encarcelados
+    if(nuevoJefe == NULL &&
+       (jefeActual->getData().getIsDead() ||
+        jefeActual->getData().getInJail())){
+
+        nuevoJefe = buscarEncarcelados(familia->getRoot());
     }
 
     if(nuevoJefe != NULL)
