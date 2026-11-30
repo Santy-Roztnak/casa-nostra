@@ -1,5 +1,5 @@
 #include <iostream>
-#include "sucesion_jefe"
+#include "sucesion_jefe.h"
 using namespace std;
 
 Sucesion::Sucesion(arbolFamilia& arbol){

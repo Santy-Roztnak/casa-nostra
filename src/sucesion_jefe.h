@@ -6,7 +6,7 @@
 
 class Sucesion{
     private:
-    arbolFamilia familia;
+    arbolFamilia* familia;
 
                  //  sucesor vivo y fuera de carcel 
     Node<miembros>* buscarSucesor(Node<miembros>* actual);
